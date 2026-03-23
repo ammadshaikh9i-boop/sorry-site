@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sorry ❤️</title>
+
+  <!-- Link CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- MAIN PAGE -->
+<div id="main">
+  <h1>I'm Really Sorry ❤️</h1>
+
+  <p>
+    Please forgive me 🥺 <br><br>
+    <b>baby maan jaao na please you are the only love in my life ❤️</b><br><br>
+    I promise I'll never hurt you again,  
+    you mean everything to me 💖  
+    My world is incomplete without you 😔
+  </p>
+
+  <button onclick="yes()">Yes 😍</button>
+  <button id="no" onclick="move()">No 😅</button>
+</div>
+
+<!-- HEART PAGE -->
+<div class="heart-container" id="heartPage">
+  <div class="bg"></div>
+
+  <div class="heart-wrapper">
+    <div class="heart"></div>
+    <div class="name">AYAN ❤️</div>
+  </div>
+
+  <div class="final-msg">
+    Thank you for forgiving me 🥺❤️<br>
+    I love you forever 💞
+  </div>
+</div>
+
+<!-- AUDIO -->
+<audio id="bgMusic" loop>
+  <source src="Lover.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function yes() {
+  document.getElementById("main").style.display = "none";
+  document.getElementById("heartPage").style.display = "flex";
+
+  let music = document.getElementById("bgMusic");
+  music.currentTime = 170;
+  music.play();
+}
+
+function move() {
+  let btn = document.getElementById("no");
+
+  let x = Math.random() * (window.innerWidth - 100);
+  let y = Math.random() * (window.innerHeight - 50);
+
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+
+  alert("pls maan jaao baby 🥺❤️");
+}
+
+/* Floating hearts */
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart-float";
+  heart.innerHTML = "💖";
+
+  heart.style.left = Math.random() * 100 + "vw";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}, 300);
+</script>
+
+</body>
+</html>
